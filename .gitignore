@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+work/
+models/
+*.partial.*
+.DS_Store
+studio/node_modules/
+hukikae/studio/web/
+*.tsbuildinfo

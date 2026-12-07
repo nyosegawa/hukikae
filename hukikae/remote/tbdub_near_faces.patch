@@ -1,0 +1,19 @@
+--- a/preprocessing_mediapipe.py	2026-12-06 04:09:01
++++ b/preprocessing_mediapipe.py	2026-12-06 04:09:07
+@@ -137,11 +137,14 @@
+         # Close the detector before creating the landmark task.
+         detection_started = time.perf_counter()
+         face_inputs = []
+-        with mp.solutions.face_detection.FaceDetection(model_selection=1, min_detection_confidence=0.5) as detector:
++        # hukikae: a crop where the face fills about 40% of the width is what the short-range model is for, and
++        # the full-range one misses some of them entirely; ask the short-range model where the full-range finds none.
++        with mp.solutions.face_detection.FaceDetection(model_selection=1, min_detection_confidence=0.5) as detector, \
++                mp.solutions.face_detection.FaceDetection(model_selection=0, min_detection_confidence=0.5) as near:
+             for index, frame in enumerate(frames):
+                 pixels = np.asarray(frame)
+                 result = detector.process(pixels)
+-                detections = result.detections or []
++                detections = result.detections or near.process(pixels).detections or []
+                 row = {"frame": index, "detected_faces": len(detections), "landmark_faces": 0}
+                 if detections:
+                     detection = max(detections, key=lambda item: item.score[0])

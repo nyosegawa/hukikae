@@ -1,0 +1,49 @@
+[project]
+name = "hukikae"
+version = "0.1.0"
+description = "Dub a whole video into another language: script, voices, mix and lip sync"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "soundfile>=0.12",
+    "torch>=2.6",
+    "torchvision>=0.21",
+    "transformers>=5.0",
+    "trackers>=2.7",
+    "supervision>=0.32",
+    "scenedetect>=0.7",
+    "mediapipe==0.10.21",
+    "opencv-contrib-python==4.11.0.86",
+    "modal>=1.5,<1.7",  # 1.7 refuses the Python 3.10 image that TBDub was verified on
+    "demucs>=4.1",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+hukikae = "hukikae.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=8",
+]
+
+[tool.uv]
+# mediapipe 0.10.21 declares numpy<2 but runs on numpy 2, and the opencv-python that trackers asks for would
+# install a second cv2 over mediapipe's opencv-contrib-python.
+override-dependencies = ["numpy>=2.0", "opencv-python; sys_platform == 'never'"]
+# torch 2.6 and later has no Intel macOS build
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'", "sys_platform == 'linux'"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
