@@ -10,6 +10,12 @@ hukikae は動画をまるごと別の言語に吹き替えるツールです。
 - **リップシンク**: カメラの方を向いている話し手の口元を TBDub で作り直します。
 - **スタジオ**: 吹替を始めて進み具合を見て、映像と見比べながら1行ずつ直せるブラウザのアプリです。スタジオでできる編集はすべてコマンドにもなっているので、同梱の Agent Skills を使えばエージェントにも同じことができます。
 
+## デモ
+
+[![hukikae で日本語吹替にした Tears of Steel](https://img.youtube.com/vi/7pD_xCHOnJA/maxresdefault.jpg)](https://www.youtube.com/watch?v=7pD_xCHOnJA)
+
+Blender Foundation のオープンムービー [Tears of Steel](https://mango.blender.org/)(CC BY 3.0)を hukikae で日本語吹替にしたものです。各工程の仕組みは記事 [動画をまるごと吹き替えるhukikaeを作った話](https://nyosegawa.com/posts/hukikae/) にまとめています。
+
 ## はじめかた
 
 macOS か Linux と Python 3.11 か 3.12、[uv](https://docs.astral.sh/uv/)、ffmpeg 6 以降が必要です。ほかに [speech.cpp](https://github.com/nyosegawa/speech.cpp/releases) のコマンドラインツール 0.11 以降を `speech` として PATH に置き、Gemini の API キーを `GEMINI_API_KEY` か `~/.config/gemini/api_key` に入れ、[Modal](https://modal.com) のアカウントを用意します。スタジオには Node.js 22.22 以降も必要です。

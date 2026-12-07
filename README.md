@@ -16,6 +16,14 @@ lively and a little over the top.
 - **Studio**: a browser app to start a dub, follow it, and fix it line by line against the picture. Every edit
   is also a command, so an agent can do the same with the bundled agent skills.
 
+## Demo
+
+[![Tears of Steel, dubbed into Japanese by hukikae](https://img.youtube.com/vi/7pD_xCHOnJA/maxresdefault.jpg)](https://www.youtube.com/watch?v=7pD_xCHOnJA)
+
+The Blender Foundation open movie [Tears of Steel](https://mango.blender.org/) (CC BY 3.0), dubbed into Japanese
+by hukikae. The article [I Built hukikae, a Tool That Dubs an Entire Video](https://nyosegawa.com/en/posts/hukikae/)
+walks through how each step works.
+
 ## Quick start
 
 You need macOS or Linux, Python 3.11 or 3.12, [uv](https://docs.astral.sh/uv/), ffmpeg 6 or later, the
